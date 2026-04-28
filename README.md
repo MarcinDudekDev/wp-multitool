@@ -2,7 +2,7 @@
 
 **Find what's slowing your WordPress. Fix it.**
 
-[→ wpmultitool.com](https://wpmultitool.com) · [Download](https://wpmultitool.com) · [Documentation](https://wpmultitool.com)
+[wpmultitool.com](https://wpmultitool.com) · [Pricing](https://wpmultitool.com/pricing/) · [Docs](https://wpmultitool.com/docs/) · [Changelog](https://wpmultitool.com/changelog/)
 
 ---
 
@@ -72,10 +72,20 @@ wp multitool clean           # Run database cleanup
 
 | Plan | Price | Modules |
 |------|-------|---------|
-| **Lite** | $9 lifetime | 7 modules (Database Optimizer, Frontend Optimizer, Quick Updater, Dashboard Widget Manager, Package Downloader, Reactivator, System Info) |
-| **Full** | $499 lifetime | All 13 modules including 6 Pro-only (Autoload Optimizer, Slow Query Analyzer, Find Slow Callbacks, Config Manager, Image Manager, Shortcode Inspector) |
+| **Lite** | $9 one-time | 7 modules: Database Optimizer, Frontend Optimizer, Quick Updater, Dashboard Widget Manager, Package Downloader, Plugin Reactivator, System Info |
+| **Pro Annual** | $199/year | All 13 modules, unlimited sites, updates while subscribed |
+| **Pro Lifetime** | $499 one-time | All 13 modules, unlimited sites, lifetime updates |
+| **Done For You** | $679 one-time | Lifetime license + full installation, configuration, and performance report delivered within 48h |
 
-30-day money-back guarantee, no questions asked.
+All plans cover unlimited sites. 30-day money-back guarantee, no questions asked.
+
+→ [Compare all editions](https://wpmultitool.com/pricing/)
+
+## Requirements
+
+- WordPress 5.0+
+- PHP 7.4+
+- MySQL 5.7+ / MariaDB 10.2+
 
 ## Support & Issues
 
