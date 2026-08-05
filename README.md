@@ -1,6 +1,6 @@
 # WP Multitool
 
-**Find what's slowing your WordPress. Fix it.**
+**Find out why your WP admin is slow. Scan, EXPLAIN, Fix.**
 
 [wpmultitool.com](https://wpmultitool.com) · [Pricing](https://wpmultitool.com/pricing/) · [Docs](https://wpmultitool.com/docs/) · [Changelog](https://wpmultitool.com/changelog/) · [Compare](https://wpmultitool.com/compare/)
 
@@ -12,6 +12,16 @@ It ships **19 modules** (11 in Lite, 8 more in Pro). Enable only what you need �
 
 It is not a cache, and it is not trying to be. If your problem is render-blocking CSS or unoptimized images, use a caching or asset plugin. [The comparisons](https://wpmultitool.com/compare/) say so plainly, one competitor at a time.
 
+## Latest release — 1.8.0 (23 July 2026)
+
+- **Duplicate-optimization detector.** Reads your WP Rocket, Perfmatters, Autoptimize, Easy Optimizer and ASE settings and flags where they overlap with WP Multitool's own toggles, so two plugins stop fighting over the same setting.
+- **Security fix in Config Manager.** `wp-config.php` backups were web-reachable; they are now protected and auto-deleted.
+- **Plugins-screen Performance column** shows each plugin's own overhead rather than absolute figures.
+- **Find Slow Callbacks** attributes self-time instead of blaming the parent hook.
+- **Translations** for de, es, fr, it, pl, pt_BR.
+
+Earlier: **1.7.0** added the 21-check Redis object-cache diagnosis (reads `INFO`/`CONFIG GET`, never `KEYS`) plus `wp multitool redis`, taking the CLI to 15 subcommands. **1.6.0** added the External Call Optimizer, which stops runaway `api.wordpress.org` update checks firing on every admin page load. Full history on the [changelog](https://wpmultitool.com/changelog/).
+
 ## Modules
 
 ### Performance
@@ -21,12 +31,12 @@ It is not a cache, and it is not trying to be. If your problem is render-blockin
 | **Slow Query Analyzer** | Pro | Captures slow queries, runs MySQL `EXPLAIN` locally, and writes the actual `CREATE INDEX` statement — with one-click apply and one-click revert. No AI, no external service |
 | **Autoloader Optimizer** | Pro | Classifies every autoloaded option (safe / active / inactive plugin / oversized / bloat) and fixes what it finds |
 | **Find Slow Callbacks** | Pro | Per-callback profiling with exclusive self-time, attributed to the plugin or theme that defined the callback |
-| **Site Doctor** | Lite | One whole-site scan, ranked worst-first, including 21 Redis object-cache checks that read the running server config |
+| **Site Doctor** | Lite | One whole-site scan, ranked worst-first — including 21 Redis object-cache checks that read the running server config, and a duplicate-optimization detector that flags settings you have switched on twice |
 | **Frontend Optimizer** | Lite | Defer scripts, clean `<head>`, remove emoji/dashicons/jQuery Migrate, disable XML-RPC, security headers, login-attempt limiting |
 | **Database Optimizer** | Lite | Transients, revisions, cron, orphaned data — with a SQL backup written before every delete |
 | **Action Scheduler Optimizer** | Lite | Tame WooCommerce's Action Scheduler queue |
-| **Plugin Performance Score** | Lite | Real measured benchmark data for ~4,800 plugins, shown on the Plugins screen |
-| **External Call Optimizer** | Pro | Trim repeated outbound HTTP without breaking the update-check gate |
+| **Plugin Performance Score** | Lite | Each plugin's own measured overhead, shown right on the Plugins screen |
+| **Phone Home Guard** (External Call Optimizer) | Pro | Trim repeated outbound HTTP — including runaway `api.wordpress.org` update checks — without breaking the update gate |
 
 ### Diagnostics & development
 
@@ -92,7 +102,6 @@ The one exception, stated plainly: **licence validation and update checks** cont
 | **Pro** | $79/year | 1 site | All 19 modules |
 | **Pro Annual** | $199/year | Unlimited | All 19 modules, updates while subscribed |
 | **Pro Lifetime** | $499 one-time | Unlimited | All 19 modules, lifetime updates |
-| **Done For You** | $679 one-time | Unlimited | Lifetime licence plus installation, configuration and a performance report within 48h |
 
 Money-back guarantee: 14 days on Pro ($79/yr), 30 days on everything else.
 
