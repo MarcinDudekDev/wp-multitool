@@ -8,7 +8,7 @@
 
 Most "optimization" plugins make pages arrive faster. WP Multitool answers the question underneath that: **why was the server slow to send them?** Slow queries, autoload bloat, plugin callbacks eating the request, an object cache that reports healthy while doing nothing useful, a debug log quietly filling the disk.
 
-It ships **19 modules** (11 in Lite, 8 more in Pro). Enable only what you need — disabled modules never load and add zero overhead.
+It ships **19 modules**. Enable only what you need — disabled modules never load and add zero overhead.
 
 It is not a cache, and it is not trying to be. If your problem is render-blocking CSS or unoptimized images, use a caching or asset plugin. [The comparisons](https://wpmultitool.com/compare/) say so plainly, one competitor at a time.
 
@@ -26,37 +26,37 @@ Earlier: **1.7.0** added the 21-check Redis object-cache diagnosis (reads `INFO`
 
 ### Performance
 
-| Module | Edition | What it does |
-|--------|---------|-------------|
-| **Slow Query Analyzer** | Pro | Captures slow queries, runs MySQL `EXPLAIN` locally, and writes the actual `CREATE INDEX` statement — with one-click apply and one-click revert. No AI, no external service |
-| **Autoloader Optimizer** | Pro | Classifies every autoloaded option (safe / active / inactive plugin / oversized / bloat) and fixes what it finds |
-| **Find Slow Callbacks** | Pro | Per-callback profiling with exclusive self-time, attributed to the plugin or theme that defined the callback |
-| **Site Doctor** | Lite | One whole-site scan, ranked worst-first — including 21 Redis object-cache checks that read the running server config, and a duplicate-optimization detector that flags settings you have switched on twice |
-| **Frontend Optimizer** | Lite | Defer scripts, clean `<head>`, remove emoji/dashicons/jQuery Migrate, disable XML-RPC, security headers, login-attempt limiting |
-| **Database Optimizer** | Lite | Transients, revisions, cron, orphaned data — with a SQL backup written before every delete |
-| **Action Scheduler Optimizer** | Lite | Tame WooCommerce's Action Scheduler queue |
-| **Plugin Performance Score** | Lite | Each plugin's own measured overhead, shown right on the Plugins screen |
-| **Phone Home Guard** (External Call Optimizer) | Pro | Trim repeated outbound HTTP — including runaway `api.wordpress.org` update checks — without breaking the update gate |
+| Module | What it does |
+|--------|-------------|
+| **Slow Query Analyzer** | Captures slow queries, runs MySQL `EXPLAIN` locally, and writes the actual `CREATE INDEX` statement — with one-click apply and one-click revert. No AI, no external service |
+| **Autoloader Optimizer** | Classifies every autoloaded option (safe / active / inactive plugin / oversized / bloat) and fixes what it finds |
+| **Find Slow Callbacks** | Per-callback profiling with exclusive self-time, attributed to the plugin or theme that defined the callback |
+| **Site Doctor** | One whole-site scan, ranked worst-first — including 21 Redis object-cache checks that read the running server config, and a duplicate-optimization detector that flags settings you have switched on twice |
+| **Frontend Optimizer** | Defer scripts, clean `<head>`, remove emoji/dashicons/jQuery Migrate, disable XML-RPC, security headers, login-attempt limiting |
+| **Database Optimizer** | Transients, revisions, cron, orphaned data — with a SQL backup written before every delete |
+| **Action Scheduler Optimizer** | Tame WooCommerce's Action Scheduler queue |
+| **Plugin Performance Score** | Each plugin's own measured overhead, shown right on the Plugins screen |
+| **Phone Home Guard** (External Call Optimizer) | Trim repeated outbound HTTP — including runaway `api.wordpress.org` update checks — without breaking the update gate |
 
 ### Diagnostics & development
 
-| Module | Edition | What it does |
-|--------|---------|-------------|
-| **Debug Log Guard** | Pro | Stream, group and safely compact `debug.log` so it never eats the disk |
-| **Config Manager** | Pro | GUI editor for `wp-config.php` constants, with a backup before every change and a syntax check before every write |
-| **Shortcode Inspector** | Pro | Find and test every registered shortcode |
-| **Image Manager** | Pro | Manage image sizes, find duplicate and unused ones, regenerate thumbnails |
-| **System Info** | Lite | PHP, WordPress, MySQL, server and caching details |
+| Module | What it does |
+|--------|-------------|
+| **Debug Log Guard** | Stream, group and safely compact `debug.log` so it never eats the disk |
+| **Config Manager** | GUI editor for `wp-config.php` constants, with a backup before every change and a syntax check before every write |
+| **Shortcode Inspector** | Find and test every registered shortcode |
+| **Image Manager** | Manage image sizes, find duplicate and unused ones, regenerate thumbnails |
+| **System Info** | PHP, WordPress, MySQL, server and caching details |
 
 ### Admin & utilities
 
-| Module | Edition | What it does |
-|--------|---------|-------------|
-| **Dashboard Widget Manager** | Lite | Control dashboard widgets per user role |
-| **Package Downloader** | Lite | Download any installed plugin or theme as a ZIP |
-| **Quick Updater** | Lite | Drag-and-drop plugin updates from a ZIP |
-| **Plugin Reactivator** | Lite | One-click deactivate and reactivate |
-| **Auto Updater** | Lite | One-click updates from wpmultitool.com with your licence key |
+| Module | What it does |
+|--------|-------------|
+| **Dashboard Widget Manager** | Control dashboard widgets per user role |
+| **Package Downloader** | Download any installed plugin or theme as a ZIP |
+| **Quick Updater** | Drag-and-drop plugin updates from a ZIP |
+| **Plugin Reactivator** | One-click deactivate and reactivate |
+| **Auto Updater** | One-click updates from wpmultitool.com with your licence key |
 
 ## WP-CLI
 
@@ -86,7 +86,7 @@ Being clear about this saves everyone time:
 
 - **No page cache, no CSS/JS/image optimization.** Use WP Rocket, LiteSpeed, Perfmatters or a free all-in-one alongside it.
 - **No field data or real-user monitoring.** For that, use PageSpeed Insights, WebPageTest or an APM.
-- **Not free.** There is no free tier — Lite is $9 one-time.
+- **Not free.** There is no free tier — Pro starts at $79/year.
 
 ## Privacy
 
@@ -98,7 +98,6 @@ The one exception, stated plainly: **licence validation and update checks** cont
 
 | Plan | Price | Sites | Includes |
 |------|-------|-------|----------|
-| **Lite** | $9 one-time | Unlimited | 11 modules |
 | **Pro** | $79/year | 1 site | All 19 modules |
 | **Pro Annual** | $199/year | Unlimited | All 19 modules, updates while subscribed |
 | **Pro Lifetime** | $499 one-time | Unlimited | All 19 modules, lifetime updates |
