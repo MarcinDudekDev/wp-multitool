@@ -102,7 +102,7 @@ The one exception, stated plainly: **licence validation and update checks** cont
 | **Pro Annual** | $199/year | Unlimited | All 19 modules, updates while subscribed |
 | **Pro Lifetime** | $499 one-time | Unlimited | All 19 modules, lifetime updates |
 
-Money-back guarantee: 14 days on Pro ($79/yr), 30 days on everything else.
+Money-back guarantee: 14 days on every plan.
 
 → [Compare all editions](https://wpmultitool.com/pricing/)
 
